@@ -1,42 +1,200 @@
+/* ===== Base / Theme ===== */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #ffffff;
+  --fg: #0f172a;
+  --muted: #6b7280;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --accent: #111827;
+  --accentText: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-* {
-  box-sizing: border-box;
-  padding: 0;
+* { box-sizing: border-box; }
+html, body {
   margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
-a {
+a { color: inherit; text-decoration: none; }
+
+/* ===== Layout ===== */
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+/* ===== Product Grid: 5 per row on desktop ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 24px;
+  align-items: stretch;   /* keeps cards aligned nicely */
+  margin-top: 20px;
+}
+
+/* ===== Card ===== */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: box-shadow .2s ease, transform .12s ease;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover { 
+  box-shadow: 0 10px 24px rgba(0,0,0,.08); 
+  transform: translateY(-2px); 
+}
+
+/* ===== Image box ===== */
+.thumb {
+  position: relative;
+  width: 100%;
+  height: 200px;   /* slightly shorter so 5 fit neatly */
+  background: #f7f7f7;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.thumb-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-size: 14px;
+  pointer-events: none;  /* prevents hover issues */
+}
+
+/* ===== Card Body ===== */
+.card-body {
+  padding: 14px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card-body .top { flex-grow: 1; }
+
+.title {
+  margin: 0 0 6px;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+}
+.desc {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 4px 0 8px;
+  min-height: 2.6em;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.price {
+  font-weight: 800;
+  font-size: 15px;
+  margin-top: 6px;
+}
+
+/* ===== Button ===== */
+.btn {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--accentText);
+  border: 0;
+  border-radius: 8px;    /* smaller corners */
+  padding: 8px 12px;     /* more compact */
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;       /* slightly smaller text */
+}
+.btn:hover { filter: brightness(1.05); }
+
+
+/* ===== Footer ===== */
+.site-footer {
+  margin-top: 40px;
+  text-align: center;
+  color: var(--muted);
+}
+.site-footer p { margin: 6px 0; font-size: 15px; }
+.site-footer a { color: var(--fg); text-decoration: underline; }
+.notice { margin-top: 10px; font-size: 13px; color: var(--muted); }
+
+/* ===== Sticky Header ===== */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;           /* vertical rhythm */
+}
+
+/* brand (logo + name) */
+.brand{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+/* right side text */
+.currency{
+  color: var(--muted);
+  font-weight: 600;
+}
+
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.secure-note {
+  font-size: 13px;
+  color: #64748b; /* slate-500 */
+  white-space: nowrap;  /* keep it in one line */
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
   color: inherit;
   text-decoration: none;
 }
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
-}
+.brand-link:hover { opacity: 0.85; }
